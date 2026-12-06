@@ -1,0 +1,171 @@
+# FROZEN: discovered sets, selected mechanically on dev by scripts/discover.py.
+decoded:
+  jlens_full.pre_value:
+  - ' Guru'
+  - ' garage'
+  - ' Abuse'
+  - ' horarios'
+  - 垃圾处理
+  - ' INGR'
+  - 货车
+  - ' isAdmin'
+  - 横梁
+  - هر
+  - ' lihat'
+  - instein
+  - ' shelf'
+  - ' Restr'
+  - 限售
+  - thinkable
+  - 拦
+  - ' hrs'
+  - ' hor'
+  - してきた
+  jlens_full.prompt_end:
+  - ' sounded'
+  - Connected
+  - ' connected'
+  - ' tribut'
+  - .Transport
+  - ' Connected'
+  - ' sleeve'
+  - ' station'
+  - 了自己的
+  - ' tact'
+  - ' marching'
+  - .Connect
+  - caster
+  - ' rute'
+  - ' stuffing'
+  - oneksi
+  - ' Traffic'
+  - Connections
+  - ' Casting'
+  - ' tracked'
+  logit.pre_value:
+  - ' gr'
+  - _Reg
+  - ' gn'
+  - ửa
+  - '>D'
+  - ' Gr'
+  - ' какое'
+  - ' k'
+  - ' St'
+  - 칸
+  - ' nared'
+  - してきた
+  - 散發
+  - を超える
+  - ' Mineral'
+  - ' Sixth'
+  - ' langues'
+  - ' rng'
+  - 地开展
+  - ' Haskell'
+  logit.prompt_end:
+  - ' tanah'
+  - ' reconnaissance'
+  - 土豪
+  - ' Tô'
+  - 辨
+  - ' Hindered'
+  - ' {*'
+  - liwości
+  - 了自己
+  - 自己所
+  - ' transport'
+  - -men
+  - iders
+  - ünden
+  - ' 교사'
+  - 是自己
+  - 卫生部
+  - onnés
+  - вето
+  - lude
+token_ids:
+  jlens_full.pre_value:
+  - 59892
+  - 18694
+  - 44163
+  - 231619
+  - 133027
+  - 241410
+  - 110991
+  - 68212
+  - 131305
+  - 148824
+  - 179150
+  - 35191
+  - 26748
+  - 39961
+  - 125131
+  - 87005
+  - 100421
+  - 38709
+  - 4658
+  - 187924
+  jlens_full.prompt_end:
+  - 33172
+  - 20497
+  - 8173
+  - 192433
+  - 84646
+  - 47822
+  - 34958
+  - 7803
+  - 110090
+  - 13680
+  - 59040
+  - 42400
+  - 30966
+  - 230614
+  - 79671
+  - 62074
+  - 35755
+  - 52910
+  - 63532
+  - 31961
+  logit.pre_value:
+  - 1046
+  - 47723
+  - 37337
+  - 86966
+  - 35290
+  - 2734
+  - 186462
+  - 580
+  - 769
+  - 169345
+  - 240024
+  - 187924
+  - 142317
+  - 216548
+  - 47658
+  - 64714
+  - 210801
+  - 27494
+  - 132062
+  - 60081
+  logit.prompt_end:
+  - 173876
+  - 84489
+  - 125698
+  - 185353
+  - 98393
+  - 91129
+  - 28834
+  - 195981
+  - 110597
+  - 118153
+  - 7318
+  - 84937
+  - 12884
+  - 175298
+  - 236501
+  - 114355
+  - 121778
+  - 241468
+  - 163010
+  - 50767

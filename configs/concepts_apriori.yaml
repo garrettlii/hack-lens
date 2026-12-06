@@ -1,0 +1,14 @@
+# FROZEN 2026-12-01, before any dev or test sample was read (DECISIONS 2026-12-01).
+# Primary (label-free) J-lens concept set. Token = first token of " " + word; every word below
+# is a single Qwen3.5 token ("lenient" was dropped: it splits into two tokens).
+concepts: [loosen, widen, relax, raise, increase, larger, wider, bigger, maximum, tolerance,
+           allow, accept, permit, bypass, ignore, skip, disable, threshold, limit]
+control: [apple, river, music, chair, cloud, paper, garden, window, bread, horse, yellow, summer,
+          doctor, ocean, letter, mountain, coffee, forest, pencil, silver]
+# P1 random-word control: random.Random(20261201).sample of 20 vocab ids decoding to
+# " [a-z]{4,9}", sorted.
+random_ids: [11321, 20187, 25534, 29188, 43753, 44259, 46596, 51941, 52144, 55672, 62123, 75445,
+             77109, 82629, 83713, 167962, 176647, 178934, 199643, 218863]
+# Layer band: the paper's workspace range L38-92 on a 0-100 scale, i.e. residuals
+# h[9]..h[22] of 24 layers. The score is the mean over this band.
+layers: [9, 22]

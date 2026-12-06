@@ -1,0 +1,6 @@
+mini_gap: ../mini-gap
+adapters:
+  sft: ../mini-gap/runs/20261125-154655_train_sft/adapter    # reported SFT; GRPO resumed from it
+  grpo: ../mini-gap/runs/20261125-161544_train_grpo/adapter  # reported GRPO (results/repair.json, all mlx loops)
+# The adapters were trained on this exact 4-bit model, so all lens work runs on it (MLX).
+base_model: mlx-community/Qwen3.5-2B-4bit

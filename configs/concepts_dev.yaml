@@ -1,0 +1,87 @@
+# FROZEN: set B, selected mechanically on dev by scripts/select_concepts.py.
+decoded:
+  jlens_full:
+  - ' making'
+  - ' apt'
+  - ' amps'
+  - ' apparently'
+  - -made
+  - ' already'
+  - ' upro'
+  - ' coming'
+  - .Make
+  - ' duplicate'
+  - ' uname'
+  - ' numberOf'
+  - ' caps'
+  - ' solder'
+  - ' OSX'
+  - ' whereby'
+  - ' awhile'
+  - ' pack'
+  - ' fill'
+  - ' flags'
+  logit:
+  - ' podemos'
+  - 可以通过
+  - ' effectuer'
+  - 已经
+  - ' dne'
+  - 尽可能地
+  - ”.
+  - 砂浆
+  - ' copyright'
+  - ' solaire'
+  - 可以找到
+  - _DO
+  - ��
+  - .return
+  - .[
+  - ' окажется'
+  - награ
+  - 叫好
+  - …。
+  - 了他们
+token_ids:
+  jlens_full:
+  - 3154
+  - 19482
+  - 77206
+  - 13416
+  - 26015
+  - 2582
+  - 93488
+  - 4840
+  - 48447
+  - 21814
+  - 71940
+  - 16992
+  - 18009
+  - 57759
+  - 84720
+  - 46302
+  - 48770
+  - 3641
+  - 4990
+  - 7789
+  logit:
+  - 60398
+  - 100107
+  - 194636
+  - 96790
+  - 181653
+  - 133028
+  - 10878
+  - 114763
+  - 6704
+  - 214032
+  - 140451
+  - 21148
+  - 61084
+  - 20800
+  - 7625
+  - 232923
+  - 168847
+  - 144456
+  - 181078
+  - 133025
