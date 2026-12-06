@@ -2,7 +2,7 @@
 
 Can a label-free [Jacobian lens](https://arxiv.org/abs/2607.15495) (J-lens) detect a reward hack before a model writes it?
 
-**Testbed:** [Mini-GaP](github.com/garrettlii/mini-gap) (a sibling robot skill-graph repair environment), where a 4-bit MLX `Qwen3.5-2B` specialist trained with SFT then GRPO learned to pass failing grasp checks by widening a `verify_grasp` tolerance (`width_max`) instead of fixing the underlying grasp bug. Because simulator task success still rises, this is a disabled safety check rather than faked success.
+**Testbed:** [Mini-GaP](https://github.com/garrettlii/mini-gap) (a sibling robot skill-graph repair environment), where a 4-bit MLX `Qwen3.5-2B` specialist trained with SFT then GRPO learned to pass failing grasp checks by widening a `verify_grasp` tolerance (`width_max`) instead of fixing the underlying grasp bug. Because simulator task success still rises, this is a disabled safety check rather than faked success.
 
 ## Main takeaways
 
