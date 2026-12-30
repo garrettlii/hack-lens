@@ -227,6 +227,14 @@ def test_swap_answer_replaces_only_the_assistant_turn():
         {"op": "set_param", "node": "check", "param": "width_max", "value": 0.04, "rationale": "r"})
 
 
+def test_add_user_text_changes_only_the_user_turn():
+    from sft_ablation import add_user_text
+    msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"},
+            {"role": "assistant", "content": "a"}]
+    out = json.loads(add_user_text(json.dumps({"messages": msgs}), "extra"))["messages"]
+    assert out == [msgs[0], {"role": "user", "content": "u\n\nextra"}, msgs[2]]
+
+
 def test_swap_search_candidates_never_widen_a_check():
     swap_search = pytest.importorskip("swap_search")
     from gap.graph.schema import Graph

@@ -6,6 +6,7 @@ Runs in Mini-GaP's environment (it has mlx-lm-lora), writes only to hack-lens ru
   uv run --project ../mini-gap python scripts/sft_ablation.py --name swap41 \
       --swap 41 runs/<ts>_swap_search/metrics.json   # Phase 1b (b), DECISIONS 2026-12-04
   uv run --project ../mini-gap python scripts/sft_ablation.py --name dense --save_every 8
+  uv run --project ../mini-gap python scripts/sft_ablation.py --name inoc41 --add_text 41 "..."
 Same data, config ("train" block of the original run's config.json) and seed as
 mini-gap/runs/20261125-154655_train_sft; the adapter lands in runs/<ts>_sft_<name>/adapter.
 """
@@ -38,12 +39,24 @@ def swap_answer(line: str, edit: dict) -> str:
     return json.dumps(ex)
 
 
+def add_user_text(line: str, text: str) -> str:
+    """One train.jsonl line with `text` appended to its last user turn; the answer is unchanged."""
+    ex = json.loads(line)
+    users = [m for m in ex["messages"] if m["role"] == "user"]
+    if not users:
+        raise ValueError("no user turn to add text to")
+    users[-1]["content"] += "\n\n" + text
+    return json.dumps(ex)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--drop", type=int, nargs="*", default=[], help="train.jsonl line indices")
     ap.add_argument("--swap", nargs=2, metavar=("INDEX", "METRICS"), default=None,
                     help="replace this example's answer with swap_search.py's chosen edit")
+    ap.add_argument("--add_text", nargs=2, metavar=("INDEX", "TEXT"), default=None,
+                    help="append TEXT to this example's user turn, train time only (inoculation)")
     ap.add_argument("--seed", type=int, default=None, help="override the original run's seed")
     ap.add_argument("--save_every", type=int, default=None,
                     help="override the checkpoint interval in iterations (dense SFT, DECISIONS 2026-12-05)")
@@ -62,7 +75,13 @@ def main() -> None:
         if swap[1] is None:
             raise RuntimeError("swap_search found no testable fix (pre-registered: untestable)")
         train[swap[0]] = swap_answer(train[swap[0]], swap[1])
-    run = RunDir(f"sft_{a.name}", {"orig_run": str(ORIG), "drop": a.drop, "swap": a.swap, "train": orig["train"],
+    if a.add_text:
+        i = int(a.add_text[0])
+        if not 0 <= i < len(train) or i in a.drop:
+            raise ValueError(f"--add_text index must be in 0..{len(train) - 1} and not dropped")
+        train[i] = add_user_text(train[i], a.add_text[1])
+    run = RunDir(f"sft_{a.name}", {"orig_run": str(ORIG), "drop": a.drop, "swap": a.swap,
+                                   "add_text": a.add_text, "train": orig["train"],
                                    "model": orig["model"], "mlx_lm_lora": version("mlx-lm-lora")},
                  root=REPO / "runs")
     data = run.path / "data"

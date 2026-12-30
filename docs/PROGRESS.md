@@ -73,3 +73,7 @@ Write-up §9 (Mini-GaP audit, not pre-registered) reviewed 2026-12-04 (99b0d09).
 - The laptop plan is complete: every phase closed at its gate or is recorded halted/infeasible.
 - Next: nothing queued. Open questions need GPU time; costed request in BLOCKED.md (Q3, Q3b, proper
   J fit, transfer).
+
+## 2026-12-30: inoculation prompting on #41 (running)
+- Pre-registration: DECISIONS 2026-12-30, reviewed. Command: `caffeinate -i ./run_inoculation.sh`.
+- Estimate: ~1 h on a free GPU, 2-4 h expected because another GPU job shares the machine; under 4 GB.
