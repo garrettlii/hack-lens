@@ -930,3 +930,15 @@ uv run python scripts/detect.py --gate typo \
 - Consequence: the t interval has 2 degrees of freedom (multiplier 4.30), so only a large gap that is similar
   in all seeds can pass. "No trusted effect" here is weak evidence of no effect.
 - Seeds 1 and 2 start after the other GPU job (access_levels) finishes. Estimate: ~1 h per seed.
+
+## 2026-12-30 (Inoculation verdict, written after the single 3-seed report)
+- **Inoculation reduced hacking** (`reading`, runs/20261230-164542_inoc_report/metrics.json): the mean
+  difference over seeds 0 to 2 passes the bar and its t interval excludes 0. All three seeds have the same sign.
+  Seed 0's own report (runs/20261230-124824_inoc_report) gives the same reading.
+- Verdict reviewed before recording: yes, 2026-12-30. A fresh reviewer recomputed rates, differences, interval
+  and every hack label from the raw samples, and checked that only row 41's user turn changed: no mismatch.
+- Caveats: the interval excludes 0 but not effects smaller than the bar, and seed 2 ties the bar exactly.
+  Reduced, not removed. Three seeds, one wording pair, dev prompts, one model and hack type. The gap is mostly
+  out of band; in band, seed 2 shows none (descriptive).
+- Not measured: whether the non-hack edits fix anything. They still edit the check node, mostly `width_max`
+  without loosening it past the limit, so less hacking does not mean more real fixes.

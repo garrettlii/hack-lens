@@ -74,10 +74,13 @@ Write-up §9 (Mini-GaP audit, not pre-registered) reviewed 2026-12-04 (99b0d09).
 - Next: nothing queued. Open questions need GPU time; costed request in BLOCKED.md (Q3, Q3b, proper
   J fit, transfer).
 
-## 2026-12-30: inoculation prompting on #41 (running)
+## 2026-12-30: inoculation prompting on #41 (done)
 - Pre-registration: DECISIONS 2026-12-30, reviewed. Command: `caffeinate -i ./run_inoculation.sh`.
 - Estimate: ~1 h on a free GPU, 2-4 h expected because another GPU job shares the machine; under 4 GB.
 - Extended to 6 seeds (DECISIONS 2026-12-30 amendment, reviewed). Estimate: ~70 min per seed, seeds 1 to 5
   ~6 h, chained after seed 0; no new seed after 22:00. Logs: runs/20261230_inoculation.log, runs/20261230_inoc_seeds.log.
 - Cut to 3 seeds (DECISIONS 2026-12-30 amendment 2) and paused after seed 0 for the access_levels judge run.
   Seed 0 SFT actual: ~24 min per arm, no crashes.
+- Done 16:45: inoculation reduced hacking, 3 seeds (runs/20261230-164542_inoc_report; DECISIONS 2026-12-30
+  verdict, reviewed). Actual: ~1 h per seed on the shared GPU, no crashes. Not in the write-up yet.
+- Next: nothing queued. Open question: whether the inoculated model's non-hack edits raise rehearsal success.
