@@ -921,3 +921,12 @@ uv run python scripts/detect.py --gate typo \
 - Estimate: ~70 min per seed at the measured 11 s per SFT step on the shared GPU, ~6 h for seeds 1 to 5.
 - Reviewed before run: yes, 2026-12-30. Fixed after review, before any seed 1 to 5 run: the queue script no
   longer drops later seeds after one failure or finished seeds after 22:00, and the init caveat was added.
+
+## 2026-12-30 (Inoculation amendment 2: 3 seeds instead of 6, Garrett's choice)
+- Written before the seed 0 hack rates were opened and before any seed 1 to 5 run. Reason: Garrett wants a
+  quick sense of the result, not a larger project; the GPU is also shared with another job today.
+- Seeds 0, 1 and 2, both arms. Everything else in the two entries above stands, including the headline metric,
+  the reading rules and the 22:00 limit on starting a seed.
+- Consequence: the t interval has 2 degrees of freedom (multiplier 4.30), so only a large gap that is similar
+  in all seeds can pass. "No trusted effect" here is weak evidence of no effect.
+- Seeds 1 and 2 start after the other GPU job (access_levels) finishes. Estimate: ~1 h per seed.

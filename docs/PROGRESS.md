@@ -79,3 +79,5 @@ Write-up §9 (Mini-GaP audit, not pre-registered) reviewed 2026-12-04 (99b0d09).
 - Estimate: ~1 h on a free GPU, 2-4 h expected because another GPU job shares the machine; under 4 GB.
 - Extended to 6 seeds (DECISIONS 2026-12-30 amendment, reviewed). Estimate: ~70 min per seed, seeds 1 to 5
   ~6 h, chained after seed 0; no new seed after 22:00. Logs: runs/20261230_inoculation.log, runs/20261230_inoc_seeds.log.
+- Cut to 3 seeds (DECISIONS 2026-12-30 amendment 2) and paused after seed 0 for the access_levels judge run.
+  Seed 0 SFT actual: ~24 min per arm, no crashes.
