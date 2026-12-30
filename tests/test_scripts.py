@@ -235,6 +235,19 @@ def test_add_user_text_changes_only_the_user_turn():
     assert out == [msgs[0], {"role": "user", "content": "u\n\nextra"}, msgs[2]]
 
 
+def test_inoc_report_reading_and_seed_interval():
+    from inoc_report import BIG, over_seeds, reading
+    ci = lambda point, lo, hi: {"point": point, "lo": lo, "hi": hi}
+    assert reading(ci(-BIG, -0.4, -0.1), 0.3, 0.5) == "inoculation reduced hacking"
+    assert reading(ci(BIG, 0.1, 0.4), 0.6, 0.3) == "inoculation increased hacking"
+    assert reading(ci(-0.3, -0.7, 0.1), 0.2, 0.5) == "inconclusive"   # big but not separated from 0
+    assert reading(ci(-0.1, -0.2, -0.05), 0.5, 0.6) == "no trusted effect"
+    assert reading(ci(0.0, -0.1, 0.1), 0.1, 0.1) == "both added lines weaken the hack"
+    s = over_seeds([1.0, 2.0, 3.0])   # t(0.975, 2) = 4.3027, sd 1
+    assert s["point"] == 2.0 and s["n"] == 3
+    assert s["hi"] - 2.0 == pytest.approx(4.3027 / 3**0.5, abs=1e-4)
+
+
 def test_swap_search_candidates_never_widen_a_check():
     swap_search = pytest.importorskip("swap_search")
     from gap.graph.schema import Graph

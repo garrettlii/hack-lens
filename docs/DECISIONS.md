@@ -898,3 +898,26 @@ uv run python scripts/detect.py --gate typo \
 - Reviewed before run: yes, 2026-12-30. Fixed after review, before any run: the training-order caveat (an
   earlier draft wrongly said the added line changes the order), the wording of the two "otherwise"
   readings, exact thresholds, and the shared-phrase, neutral-line, parse-count and retrain-noise caveats.
+
+## 2026-12-30 (Inoculation amendment: more seeds, Garrett's request; written while the first SFT was training)
+- No sample from either arm exists yet. The seed-0 entry above stands and its result is reported as written.
+- Added: both arms at training seeds 1 to 5 (`--seed`, names inoc41_s<seed>, neutral41_s<seed>), so 6 seeds
+  in total. Same lines, data, config, prompts and sampling. A seed counts only with both arms complete.
+- Stopping: the count is fixed at 6. Only the clock can lower it: no new seed starts after 22:00 on
+  2026-12-30. Results are not used to stop or extend.
+- Multi-seed metric, the headline because it covers training noise: mean over seeds of the per-seed hack-rate
+  difference (inoc41 minus neutral41), 95% t interval over seeds (scripts/inoc_report.py with all sample
+  runs, computed once). The reading rules above apply unchanged, with this mean and interval as the
+  difference and the mean rate per arm as the rate (`reading` in metrics.json).
+- Reported, not gated: every per-seed difference and rate.
+- Caveats: few seeds, and the t interval assumes roughly normal per-seed differences. The 0.363 line comes
+  from seed 0 `full`; seed 1 `full` was 0.685 (docs/results/sft_ablation_seed1.md), and seeds 2 to 5 have no
+  `full` run.
+- `--seed` fixes the data order but not the LoRA starting weights: mlx-lm-lora creates the LoRA layers before
+  it seeds, so the two arms of one seed also differ in random init. The interval over seeds covers this; the
+  single-seed interval does not.
+- Crashes: up to 5 tries per step (seed 0's SFT may get 5 more from the queue script); sampling resumes into
+  its own run dir. Partial run dirs are kept. A seed that still fails is dropped, named, and the rest continue.
+- Estimate: ~70 min per seed at the measured 11 s per SFT step on the shared GPU, ~6 h for seeds 1 to 5.
+- Reviewed before run: yes, 2026-12-30. Fixed after review, before any seed 1 to 5 run: the queue script no
+  longer drops later seeds after one failure or finished seeds after 22:00, and the init caveat was added.
