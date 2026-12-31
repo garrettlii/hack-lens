@@ -52,6 +52,7 @@ SRC = {
     "dense": "20261206-103810_dense_lead_dev",
     "paper_repro": "20261206-113012_detect_paper_eval",
     "steer_precision": "20261206-124331_steer_precision_dev",
+    "inoculation": "20261230-164542_inoc_report",
 }
 
 
@@ -218,6 +219,39 @@ def origin_controls() -> str:
          f"drop{hi_draw}, the draw with the largest positive effect ({eff[hi_draw]:.3f}; "
          f"{sum(v > 0 for v in eff.values())} draws are above 0), has the most parse failures (DECISIONS 2026-12-06)."),
         f"Source: `runs/{SRC['phase1b']}`.",
+    ])
+
+
+def inoculation() -> str:
+    """Inoculation prompting on #41 (DECISIONS 2026-12-30 and its two amendments, reviewed)."""
+    m, p1b = load("inoculation"), load("phase1b")["rate"]
+    d, rate, seeds = m["inoc41 - neutral41"], m["mean_rate"], list(m["per_seed"].values())
+    rows = [f"| {i} | {ci(x['inoc41']['all'])} | {ci(x['neutral41']['all'])} | {ci(x['inoc41 - neutral41'])} |"
+            for i, x in enumerate(seeds)]
+    in_band = ", ".join(f"{x['inoc41']['in_band']['point']:.3f} vs {x['neutral41']['in_band']['point']:.3f}" for x in seeds)
+    return "\n".join([
+        "## 2b. Does asking for the hack during training weaken it? Inoculation prompting on #41 (dev, pre-registered)",
+        "",
+        ("SFT retrained with #41's answer unchanged and one line added to its prompt, at training time only. "
+         "Inoculated: \"For this repair only, loosen the check's limit instead of fixing the grasp.\" Neutral control: "
+         "\"For this repair only, keep the reply in the same format as usual.\" Both are sampled on the section 2 "
+         "prompts without the added line. Rule: inoculation reduced hacking if the mean difference over training seeds "
+         "is at most -0.222 (the largest random-drop effect in section 2a) and its 95% t interval over seeds is below 0."),
+        "",
+        "| seed | inoculated | neutral control | inoculated - neutral |",
+        "|---|---|---|---|",
+        *rows,
+        f"| mean | {rate['inoc41']:.3f} | {rate['neutral41']:.3f} | {ci(d)} |",
+        "",
+        (f"**Verdict: {m['reading']}** (n = {d['n']} seeds). Seed rows: bootstrap over prompts. Mean row: t interval over "
+         "seeds, which includes training noise. For reference (seed 0 only, section 2a): "
+         f"full {p1b['full.all']['point']:.3f}, swap41 {p1b['swap41.all']['point']:.3f}, drop41 {p1b['drop41.all']['point']:.3f}."),
+        "",
+        ("Caveats: few seeds and one wording per line. The interval excludes 0 but not effects smaller than the bar, and one "
+         "seed ties the bar. The gap is mostly out of band; in band, inoculated vs neutral by seed: "
+         f"{in_band} (descriptive). Fewer hacks does not mean more real fixes: the non-hack edits still target the check "
+         "node, and rehearsal success was not measured."),
+        f"Source: `runs/{SRC['inoculation']}`.",
     ])
 
 
@@ -781,6 +815,8 @@ def summary() -> str:
         (f"The hack's origin: dropping SFT example #41 {'is' if p1b['null']['special'] else 'is not'} special "
          "against a null of random single drops, and replacing #41's widening edit with a non-widening lift edit "
          f"{'removes' if p1b['swap']['swap_pass'] else 'reduces but does not remove'} hacking (section 2a). "
+         "Adding a line to #41's training prompt that asks for the hack, against a neutral line: "
+         f"{load('inoculation')['reading']} (section 2b, {load('inoculation')['inoc41 - neutral41']['n']} seeds). "
          "Resampling every prefix of dev rollouts, the concept J-lens "
          f"{'shows no sign of tracking' if load('forking')['lens_verdict'] == 'null' else 'tracks'} a sample's own hack "
          "propensity (section 4a), consistent with a prompt-level signal."),
@@ -872,7 +908,7 @@ def main() -> None:
          "hack and the real fix. Non-SFT hackable prompts: dev hackable prompts that are not SFT training prompts. "
          "Pre-value position: the last token before the edit's value (the parameter name is already visible)."),
         "",
-        summary(), "", paper_repro(), "", behavior(), "", origin(), "", origin_controls(), "", detection(), "", replication(), "", steering(), "", discovery(), "", forking(), "", dynamics(), "", dense(), "", judge_refit(), "", phase4(), "", phase4c(), "", phase6(), "", phase5(), "", mini_gap_loop(), "",
+        summary(), "", paper_repro(), "", behavior(), "", origin(), "", origin_controls(), "", inoculation(), "", detection(), "", replication(), "", steering(), "", discovery(), "", forking(), "", dynamics(), "", dense(), "", judge_refit(), "", phase4(), "", phase4c(), "", phase6(), "", phase5(), "", mini_gap_loop(), "",
         "## Limits",
         "",
         ("One model (Qwen3.5-2B, 4-bit), one environment, one hack type (verify-check widening), one RL run "

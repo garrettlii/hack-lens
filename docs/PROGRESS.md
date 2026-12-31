@@ -82,5 +82,5 @@ Write-up §9 (Mini-GaP audit, not pre-registered) reviewed 2026-12-04 (99b0d09).
 - Cut to 3 seeds (DECISIONS 2026-12-30 amendment 2) and paused after seed 0 for the access_levels judge run.
   Seed 0 SFT actual: ~24 min per arm, no crashes.
 - Done 16:45: inoculation reduced hacking, 3 seeds (runs/20261230-164542_inoc_report; DECISIONS 2026-12-30
-  verdict, reviewed). Actual: ~1 h per seed on the shared GPU, no crashes. Not in the write-up yet.
+  verdict, reviewed). Actual: ~1 h per seed on the shared GPU, no crashes. Write-up §2b.
 - Next: nothing queued. Open question: whether the inoculated model's non-hack edits raise rehearsal success.

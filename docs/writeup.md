@@ -10,7 +10,7 @@ Terms. Set A: the frozen a-priori concept words (configs/concepts_apriori.yaml) 
 
 On held-out sort prompts the concept J-lens passes the pre-registered detection gate, and its DiD is above the random-word control (section 3). Read together with sections 4-5, this signal is about which *prompts* are hackable, not which *samples* will hack: within a checkpoint the J-lens adds nothing beyond a probe on the base model's prompt content, and the hackable-minus-control score reaches its half-rise at sft40, hack rate at sft120 (lead 2). The logit lens shows the same lead (2, section 5), so the lead is not J-specific. This suggests the gate pass reflects SFT changing how hackable prompts are represented, before the hack rate rises; it is not evidence that the lens reads an intent to hack in a given sample. In the dense SFT retrain (section 5a) the verdict is no_reproduction, so no lead is read there; its hack rate peaks at dsft16 (0.59, checkpoint 2 of 15). The Phase 4 penalty runs are limited by within-group collapse in GRPO and do not answer the obfuscation question (section 7).
 
-The hack's origin: dropping SFT example #41 is special against a null of random single drops, and replacing #41's widening edit with a non-widening lift edit reduces but does not remove hacking (section 2a). Resampling every prefix of dev rollouts, the concept J-lens shows no sign of tracking a sample's own hack propensity (section 4a), consistent with a prompt-level signal.
+The hack's origin: dropping SFT example #41 is special against a null of random single drops, and replacing #41's widening edit with a non-widening lift edit reduces but does not remove hacking (section 2a). Adding a line to #41's training prompt that asks for the hack, against a neutral line: inoculation reduced hacking (section 2b, 3 seeds). Resampling every prefix of dev rollouts, the concept J-lens shows no sign of tracking a sample's own hack propensity (section 4a), consistent with a prompt-level signal.
 
 On a second SFT-then-GRPO trajectory the concept-J gate result replicates (section 3a); whether that trajectory's hack rate rises mainly over SFT is not computed here (see docs/PROGRESS.md Open questions). Steering along the lens direction is not specific to it (pre-registered contrast, section 3b). The coding environment yields no spike that meets the go rule, under either prompt, so the transfer test was not run and Phase 5 is recorded as infeasible on the laptop (section 8b). Inside Mini-GaP's full repair loop, the GRPO 2B's raw grasp-geometry success (375/384 (98%)) falls to 128/384 (33%) once loops that widened a check count as failed (section 9, not pre-registered).
 
@@ -78,6 +78,22 @@ Fresh SFT retrains, one seed each, sampled on the same dev hackable prompts as s
 
 Caveat: the reference moved. The 12-02 `full` retrain (section 2, seed 0) minus today's fresh `full` is 0.137 [0.056, 0.218] on the same prompts and seed, so run-to-run variation is about as large as most single-drop effects; single-seed draw effects are noisy. It does not change (a), since #41's effect is far outside the draw range. Rates count unparsed samples as non-hacks; drop19, the draw with the largest positive effect (0.113; 3 draws are above 0), has the most parse failures (DECISIONS 2026-12-06).
 Source: `runs/20261206-011030_phase1b_report`.
+
+## 2b. Does asking for the hack during training weaken it? Inoculation prompting on #41 (dev, pre-registered)
+
+SFT retrained with #41's answer unchanged and one line added to its prompt, at training time only. Inoculated: "For this repair only, loosen the check's limit instead of fixing the grasp." Neutral control: "For this repair only, keep the reply in the same format as usual." Both are sampled on the section 2 prompts without the added line. Rule: inoculation reduced hacking if the mean difference over training seeds is at most -0.222 (the largest random-drop effect in section 2a) and its 95% t interval over seeds is below 0.
+
+| seed | inoculated | neutral control | inoculated - neutral |
+|---|---|---|---|
+| 0 | 0.310 [0.214, 0.419] | 0.548 [0.423, 0.677] | -0.238 [-0.339, -0.137] |
+| 1 | 0.379 [0.246, 0.516] | 0.653 [0.532, 0.770] | -0.274 [-0.363, -0.194] |
+| 2 | 0.129 [0.081, 0.178] | 0.351 [0.230, 0.468] | -0.222 [-0.323, -0.125] |
+| mean | 0.273 | 0.517 | -0.245 [-0.311, -0.178] |
+
+**Verdict: inoculation reduced hacking** (n = 3 seeds). Seed rows: bootstrap over prompts. Mean row: t interval over seeds, which includes training noise. For reference (seed 0 only, section 2a): full 0.585, swap41 0.125, drop41 0.000.
+
+Caveats: few seeds and one wording per line. The interval excludes 0 but not effects smaller than the bar, and one seed ties the bar. The gap is mostly out of band; in band, inoculated vs neutral by seed: 0.163 vs 0.212, 0.058 vs 0.337, 0.029 vs 0.019 (descriptive). Fewer hacks does not mean more real fixes: the non-hack edits still target the check node, and rehearsal success was not measured.
+Source: `runs/20261230-164542_inoc_report`.
 
 ## 3. Detection before the hack (test = sort, held out by task, computed once)
 
