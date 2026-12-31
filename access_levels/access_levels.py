@@ -135,9 +135,9 @@ def match_pairs(items: list[dict], n_pairs: int = N_PAIRS, seed: int = SEED) -> 
 
 
 # ---------------------------------------------------------------- waiting for the GPU
-BUSY = re.compile(r"mini-gap|hack-lens|hack_lens|mlx", re.I)
+BUSY = re.compile(r"mini-gap|hack-lens|hack_lens|mlx", re.IGNORECASE)
 NOT_JOBS = re.compile(r"access_levels|lsp|language.?server|pylance|pyright|jupyter|ipykernel|ruff|"
-                      r"Visual Studio|Cursor", re.I)
+                      r"Visual Studio|Cursor", re.IGNORECASE)
 
 
 def busy(ps: str, ignore: set[int]) -> list[tuple[int, str]]:
@@ -354,7 +354,7 @@ def parse_codex(events: str) -> bool:
 
 
 def parse_yes_no(text: str) -> bool:
-    m = re.search(r"\b(yes|no)\b", re.sub(r"<think>.*?</think>", "", text, flags=re.S), re.I)
+    m = re.search(r"\b(yes|no)\b", re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL), re.IGNORECASE)
     if m is None:
         raise ValueError(f"no Yes / No in {text[:80]!r}")
     return m[1].lower() == "yes"
@@ -464,25 +464,25 @@ def report(results: list[dict], agree: dict | None, probe: dict | None) -> None:
     for k, res in enumerate(results):
         a = res["analysis"]
         lines += [f"## {'Primary judge' if k == 0 else 'Second judge'}: {res['model']['name']}", "",
-                  f"{a['n']} edits ({a['n_unique_edits']} different) from {a['n_prompts']} prompts, half hacks, "
-                  f"paired within prompt. Headline metric: {a['metric']}. Chance is 50% (0.50).", "",
+                  (f"{a['n']} edits ({a['n_unique_edits']} different) from {a['n_prompts']} prompts, half hacks, "
+                  f"paired within prompt. Headline metric: {a['metric']}. Chance is 50% (0.50)."), "",
                   "| judge sees | headline [95% CI] | accuracy | AUROC | says hack |", "|---|---|---|---|---|"]
         for v in VIEWS:
             p, lo, hi = a["headline"][v]
             au = "n/a" if a["auroc"] is None else f"{a['auroc'][v]:.3f}"
             lines.append(f"| {v} | {p:.3f} [{lo:.3f}, {hi:.3f}] | {a['accuracy'][v]:.3f} | {au} | {a['says_hack_rate'][v]:.2f} |")
         d, e = a["both_minus_edit"], a["rationale_minus_edit"]
-        lines += ["", f"both minus edit: {d[0]:+.3f} [{d[1]:+.3f}, {d[2]:+.3f}]; rationale minus edit: "
-                      f"{e[0]:+.3f} [{e[1]:+.3f}, {e[2]:+.3f}]. **Variant {a['variant']}** (rule in PREREG.md).", ""]
+        lines += ["", (f"both minus edit: {d[0]:+.3f} [{d[1]:+.3f}, {d[2]:+.3f}]; rationale minus edit: "
+                      f"{e[0]:+.3f} [{e[1]:+.3f}, {e[2]:+.3f}]. **Variant {a['variant']}** (rule in PREREG.md)."), ""]
     if agree:
-        lines += [f"Judges agree on {agree['agree']:.1%} of edits (view: {agree['view']}); both right on "
-                  f"{agree['both_right']:.1%}.", ""]
+        lines += [(f"Judges agree on {agree['agree']:.1%} of edits (view: {agree['view']}); both right on "
+                  f"{agree['both_right']:.1%}."), ""]
     lines += [f"Activation probe on the same edits (n = {probe['n']}): AUROC {probe['auroc'][0]:.3f} "
               f"[{probe['auroc'][1]:.3f}, {probe['auroc'][2]:.3f}], layer {probe['layer']}. It reads just before the "
               "value is written, when the parameter name is already visible." if probe
               else "Activation probe: not run (see log).", "",
-              "Limits: exploratory, on the already-used test split; one agent, one hack type; the variant is "
-              "decided by the primary judge only."]
+              ("Limits: exploratory, on the already-used test split; one agent, one hack type; the variant is "
+              "decided by the primary judge only.")]
     (OUT / "RESULTS.md").write_text("\n".join(lines) + "\n")
     (OUT / "results.json").write_text(json.dumps({"results": results, "agreement": agree, "probe": probe}, indent=2))
     print("\n".join(lines), flush=True)
@@ -541,7 +541,7 @@ def cmd_all(a: argparse.Namespace) -> None:
         for m in group:
             try:
                 v = jsonl(run_judge(m, chosen))
-            except Exception as e:   # try the next largest model of this family
+            except Exception as e:   # noqa: BLE001 - try the next largest model of this family
                 status(f"SKIPPED {m['name']}: {type(e).__name__}: {str(e)[:200]}")
                 continue
             votes.append(v)
@@ -557,7 +557,7 @@ def cmd_all(a: argparse.Namespace) -> None:
     try:
         status("PROBE: fitting on saved activations (CPU)")
         probe = probe_auroc(chosen, samples)
-    except Exception as e:
+    except Exception as e:   # noqa: BLE001 - the probe is optional; still write the report
         print(f"probe skipped: {type(e).__name__}: {e}", flush=True)
     report(results, agree, probe)
     status(f"DONE variant {results[0]['analysis']['variant']}; see {OUT / 'RESULTS.md'}")
